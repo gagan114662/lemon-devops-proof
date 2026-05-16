@@ -1,0 +1,72 @@
+{
+  "buyer": "Lemon.io",
+  "role": "Senior DevOps Engineer",
+  "route": "https://remotive.com/remote-jobs/devops/senior-devops-engineer-2090002",
+  "proof": "DevOps release-risk and IaC drift control plane",
+  "first_paid_milestone": "Review one service deployment path, add release-risk scoring, IaC drift checks, and rollback evidence for a fixed paid pilot.",
+  "evaluated": [
+    {
+      "name": "checkout-api",
+      "change": "Node runtime upgrade plus feature flag cleanup",
+      "deploysToday": 7,
+      "failedDeploys30d": 1,
+      "p95LatencyMs": 280,
+      "errorRatePct": 0.22,
+      "coveragePct": 87,
+      "terraformDrift": [],
+      "risk": 8,
+      "severity": "ship",
+      "reasons": [
+        "high release frequency today"
+      ],
+      "requiredAction": "Ship normally and archive evidence."
+    },
+    {
+      "name": "worker-queue",
+      "change": "Queue concurrency increase for async lead enrichment",
+      "deploysToday": 3,
+      "failedDeploys30d": 3,
+      "p95LatencyMs": 740,
+      "errorRatePct": 1.9,
+      "coveragePct": 73,
+      "terraformDrift": [
+        "autoscaling max capacity differs from IaC",
+        "missing alarm on dead-letter queue depth"
+      ],
+      "risk": 100,
+      "severity": "block",
+      "reasons": [
+        "recent deploy failures",
+        "elevated error rate",
+        "latency regression risk",
+        "test coverage below release gate",
+        "infrastructure drift present"
+      ],
+      "requiredAction": "Block deploy, reconcile IaC drift, add missing alarm, and run a rollback rehearsal."
+    },
+    {
+      "name": "internal-admin",
+      "change": "Admin audit-log export",
+      "deploysToday": 1,
+      "failedDeploys30d": 0,
+      "p95LatencyMs": 410,
+      "errorRatePct": 0.05,
+      "coveragePct": 91,
+      "terraformDrift": [],
+      "risk": 0,
+      "severity": "ship",
+      "reasons": [
+        "within normal deployment limits"
+      ],
+      "requiredAction": "Ship normally and archive evidence."
+    }
+  ],
+  "qa": {
+    "service_count": 3,
+    "has_blocking_case": true,
+    "all_have_required_actions": true,
+    "all_have_numeric_risk": true,
+    "drift_findings": 2,
+    "release_gate_count": 1
+  }
+}
